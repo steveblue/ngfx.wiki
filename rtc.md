@@ -46,8 +46,12 @@ const DataChannelConfig = {
 In your `@Component`, inject `NgFxDataChannel`. Once injected the service will send an announce signal. `NgFxDataChannel` exposes an `emitter` for listening to announce and signaling events. This emitter will emit when the connection is finally opened. Messages that are sent peer to peer are available when subscribing to the `observer`. 
 
 ```
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
+import { NgFxDataChannel } from '@ngfx/rtc';
+
 public messages : string[] = new Array();
-constructor(private _client: NgFxDataChannel)
+  constructor(private _client: NgFxDataChannel,
+              private _ref: ChangeDetectorRef ) {}
 
 ...
 
