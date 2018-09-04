@@ -46,6 +46,7 @@ const DataChannelConfig = {
 In your `@Component`, inject `NgFxDataChannel`. Once injected the service will send an announce signal. `NgFxDataChannel` exposes an `emitter` for listening to announce and signaling events. This emitter will emit when the connection is finally opened. Messages that are sent peer to peer are available when subscribing to the `observer`. 
 
 ```
+public messages : string[] = new Array();
 constructor(private _client: NgFxDataChannel)
 
 ...
@@ -126,4 +127,3 @@ wssw.on('connection', function connection(ws) {
 
 
 ```
-
