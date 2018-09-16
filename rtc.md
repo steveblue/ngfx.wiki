@@ -43,7 +43,7 @@ const DataChannelConfig = {
 ### Usage
 
 
-In your `@Component`, inject `NgFxDataChannel`. Once injected the service will send an announce signal. `NgFxDataChannel` exposes an `emitter` for listening to announce and signaling events. This emitter will emit when the connection is finally opened. Messages that are sent peer to peer are available when subscribing to the `observer`. 
+In your `@Component`, inject `NgFxDataChannel`. Once injected the service will send an announce signal. `NgFxDataChannel` exposes an `emitter` for listening to events, like when a RTCDataChannel is opened. Another `emitter` is exposed for subscribing to messages. 
 
 ```
 import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
@@ -55,27 +55,28 @@ public messages : string[] = new Array();
 
 ...
 
-     this._client.emitter.subscribe((msg) => {
+    this._client.emitter.subscribe((ev: NgFxDataChannelEvent) => {
 
-        if (msg === 'open') {
-
-          this.messages.push(msg);
-          this._ref.detectChanges();
-
-          this._client.observer.subscribe((res) => {
-
-            this.messages.push(res[res.length - 1].data);
-            this._ref.detectChanges();
-
-          });
-
-        }
+         if (ev.type === 'open') {
+            // check ev.payload for id of peer that just connected
+         }
 
     });
 
+   this._client.messages.subscribe(msg => {
+            this.messages.push(msg.data.message);
+            this._ref.detectChanges();
+   });
+
+
 ```
 
-### Example WebSocket Server
+### BYOWSS
+
+NgFxDataChannel requires a WebSocket announce and signaling server for an initial handshake. You must bring your own WebSocket server for NgFxDataChannel to work. Below is an example that uses the npm package `ws`.
+
+Each peer sends an announce message over WebSocket. If both peers can connect over RTCPeerConnection one peer will send an offer signal. The second peer answers back with an answer signal. Each peer signals ICECandidates back and forth until the DataChannel can be established. 
+
 
 ```
 const WebSocket = require('ws');
@@ -86,8 +87,6 @@ const wss = new WebSocket.Server({ port: signalport });
 const announceport = 5556;
 const wssa = new WebSocket.Server({ port: announceport });
 
-const wsport = 5557;
-const wssw = new WebSocket.Server({ port: wsport });
 
 wss.on('connection', function connection(ws) {
   ws.on('error', (err) => {});
@@ -114,20 +113,6 @@ wssa.on('connection', function connection(ws) {
     });
   });
 });
-
-wssw.on('connection', function connection(ws) {
-  ws.on('error', (err) => {});
-  ws.on('message', function incoming(message) {
-    if (debug === true) console.log('MESSAGE: ', JSON.parse(JSON.stringify(message), null, 4));
-   // ws.send(JSON.stringify(message));
-    wssw.clients.forEach(function each(client) {
-      if (client !== ws && client.readyState === WebSocket.OPEN) {
-        client.send(message);
-      }
-    });
-  });
-});
-
 
 
 ```
