@@ -1,7 +1,5 @@
 # @ngfx/ui
 
-![Example of UI Controller built with @ngfx/ui](assets/ui-controls.png)
-
 ### NgFxController
 
 A service for storing control surfaces. 
