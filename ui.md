@@ -51,9 +51,17 @@ export interface NgFxControl {
 }
 ```
 
+### ngfx-slider
+
+NgFxControl that displays a touch based slider or joystick. Sliders can be displayed vertical or horizontal. Joysticks have circular bounds.
+
+### ngfx-button
+
+NgFxControl that displays a button. The button can be held firing the event multiple times.
+
 ### ngfx-surface
 
-A component for displaying a control surface.
+Component for displaying a control surface. Accepts any type of NgFxControl.
 
 ```
 <ngfx-surface [controller]="'dualJoySticks'"
@@ -105,3 +113,4 @@ All control events from the controller bound to the surface get piped to the `on
       });
     });
 ```
+
