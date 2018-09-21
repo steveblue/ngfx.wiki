@@ -1,14 +1,15 @@
-A library for p2p communication over WebRTC DataChannel with fallback to WebSocket
+
+# @ngfx/rtc
+
+A library for p2p communication over WebRTC DataChannel
 
 ### Prerequisites
 
-WebRTC DataChannel requires a handshake in order to establish a peer to peer connection. This handshake is done with a combination of announce and signaling WebSocket servers. If one of the peers cannot connect over WebRTC due to lack of support for the protocol, a fallback WebSocket server is used for messaging. Once the peers announce and signal back and forth a WebRTC DataChannel connection is established peer to peer.
+WebRTC DataChannel requires a handshake in order to establish a peer to peer connection. This handshake is done with a combination of announce and signaling WebSocket servers.
 
 This package only includes the front end implementation. Below is an example of a simple node WebSocket server.
 
 ### Setup
-
-
 
 `DataChannelModule` accepts a config that establishes the addresses of the WebSocket servers, a key and id. `DataChannelModule` can be injected in the root or a child module. Use `forChild` instead of `forRoot` when not injecting `DataChannelModule` in `app.module.ts`. 
 
