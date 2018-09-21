@@ -30,7 +30,6 @@ const DataChannelConfig = {
     id: uuid(),
     signalServer: `ws://localhost:5555`,
     announceServer: `ws://localhost:5556`,
-    messageServer: `ws://localhost:5557`,
     debug: true
 }
 
